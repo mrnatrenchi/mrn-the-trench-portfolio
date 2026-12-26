@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-signature: var(--font-caveat), "Segoe Script", cursive;
+  --font-chat: var(--font-plus-jakarta), var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #06070b;
+  --color-surface: #0e1017;
+  --color-ink-primary: #f4f5f8;
+  --color-ink-body: #a1a6b4;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-cyan: #38bdf8;
+}
+
+/* ============================================================================
+   Theme Tokens — Illuminated Obsidian Dark Mode + Architectural Day Mode
+   ============================================================================ */
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #06070b;
+  --surface-card: rgba(15, 17, 25, 0.78);
+  --surface-card-solid: #0f1119;
+  --surface-inset: rgba(8, 10, 16, 0.78);
+  --surface-nav: rgba(7, 9, 14, 0.78);
+  --surface-pill: rgba(255, 255, 255, 0.04);
+  --surface-pill-active: rgba(255, 255, 255, 0.11);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-hover: rgba(255, 255, 255, 0.17);
+  --text-primary: #f4f5f8;
+  --text-secondary: rgba(244, 245, 248, 0.8);
+  --text-body: #9fa4b2;
+  --text-muted: rgba(244, 245, 248, 0.52);
+  --cta-bg: #f4f5f8;
+  --cta-bg-hover: #ffffff;
+  --cta-text: #06070b;
+  --cta-badge-bg: #06070b;
+  --cta-badge-text: #f4f5f8;
+  --backdrop-modal: rgba(4, 5, 9, 0.78);
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #38bdf8;
+  --radius-card: 12px;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-canvas: #f6f7fb;
+  --surface-card: rgba(255, 255, 255, 0.78);
+  --surface-card-solid: #ffffff;
+  --surface-inset: rgba(235, 239, 249, 0.82);
+  --surface-nav: rgba(247, 248, 252, 0.84);
+  --surface-pill: rgba(30, 41, 82, 0.045);
+  --surface-pill-active: rgba(30, 41, 82, 0.09);
+  --hairline: rgba(30, 41, 82, 0.09);
+  --hairline-hover: rgba(30, 41, 82, 0.2);
+  --text-primary: #0b1020;
+  --text-secondary: rgba(11, 16, 32, 0.78);
+  --text-body: #4b5565;
+  --text-muted: rgba(11, 16, 32, 0.52);
+  --cta-bg: #0b1020;
+  --cta-bg-hover: #172038;
+  --cta-text: #ffffff;
+  --cta-badge-bg: #ffffff;
+  --cta-badge-text: #0b1020;
+  --backdrop-modal: rgba(11, 16, 32, 0.36);
+  --accent-violet: #7c3aed;
+  --accent-cyan: #0284c7;
+  --radius-card: 12px;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  overflow-x: clip;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* ============================================================================
+   Subtle Ambient Studio Lighting & Tactile Fine-Grain Texture (Zero Gridlines)
+   ============================================================================ */
+
+.studio-atmosphere {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(62% 48% at 18% 12%, rgba(28, 52, 126, 0.28) 0%, rgba(15, 23, 54, 0.08) 46%, transparent 74%),
+    radial-gradient(52% 46% at 82% 18%, rgba(86, 33, 122, 0.2) 0%, rgba(36, 16, 56, 0.07) 48%, transparent 76%),
+    radial-gradient(58% 42% at 50% 62%, rgba(20, 44, 92, 0.14) 0%, transparent 72%),
+    radial-gradient(46% 36% at 86% 88%, rgba(68, 28, 108, 0.14) 0%, transparent 74%);
+}
+
+html.light .studio-atmosphere {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(58% 54% at 12% 72%, rgba(129, 166, 250, 0.3) 0%, transparent 68%),
+    radial-gradient(54% 52% at 88% 62%, rgba(236, 178, 226, 0.26) 0%, transparent 68%),
+    radial-gradient(46% 42% at 24% 14%, rgba(125, 211, 252, 0.2) 0%, transparent 66%),
+    radial-gradient(48% 42% at 78% 16%, rgba(167, 139, 250, 0.19) 0%, transparent 66%),
+    radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(148, 163, 198, 0.13) 100%);
+}
+
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.042;
+  mix-blend-mode: overlay;
+}
+
+html.light .studio-grain {
+  opacity: 0.056;
+  mix-blend-mode: multiply;
+}
+
+/* Signature Midnight Indigo-to-Plum Luminous Texture Band for Tech Logos */
+.tech-strip-surface {
+  background-image: linear-gradient(
+    90deg,
+    rgba(22, 36, 84, 0.44) 0%,
+    rgba(16, 22, 48, 0.56) 38%,
+    rgba(30, 22, 54, 0.46) 72%,
+    rgba(44, 24, 52, 0.4) 100%
+  );
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(10px);
+}
+
+html.light .tech-strip-surface {
+  background-image: linear-gradient(
+    90deg,
+    rgba(232, 240, 254, 0.72) 0%,
+    rgba(244, 245, 251, 0.82) 45%,
+    rgba(242, 236, 254, 0.7) 100%
+  );
+  border: 1px solid var(--hairline);
+}
+
+/* ============================================================================
+   Uniform Layout Container, Spacing & Non-AI Swiss Editorial Typography
+   ============================================================================ */
+
+.section-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-shell {
+    padding-left: 5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.section-pad {
+  padding-block: 3.75rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 4.75rem;
+  }
+}
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+}
+
+.type-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.type-card-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  max-width: 60ch;
+  color: var(--text-body);
+}
+
+@media (min-width: 640px) {
+  .type-body {
+    font-size: 0.9375rem;
+  }
+}
+
+.type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  opacity: 0.58;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-clock {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(8px);
+  transition: background-color 260ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+html.light .surface-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 32px -14px rgba(30, 41, 82, 0.09),
+    0 2px 6px -1px rgba(30, 41, 82, 0.04);
+}
+
+html.light .surface-card-hover:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 16px 38px -14px rgba(49, 46, 129, 0.14),
+    0 4px 10px -2px rgba(30, 41, 82, 0.06);
+}
+
+.surface-card-hover:hover {
+  border-color: var(--hairline-hover);
+}
+
+/* Custom adaptive scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-hover);
+  border-radius: 9999px;
+}
+
+/* ============================================================================
+   Infinite Seamless Technology Logo Marquee
+   ============================================================================ */
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pill-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-animate-left {
+  animation: marquee-left var(--marquee-duration, 36s) linear infinite;
+}
+
+.marquee-animate-right {
+  animation: marquee-right var(--marquee-duration, 42s) linear infinite;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.pill-bob {
+  animation: pill-float 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .pill-bob {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-animate-left,
+  .marquee-animate-right,
+  .pill-bob {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .marquee-row {
+    overflow: visible !important;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .marquee-primary-chunk {
+    flex-wrap: wrap;
+    flex-shrink: 1 !important;
+    padding-right: 0 !important;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
+  }
+}

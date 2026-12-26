@@ -21,6 +21,9 @@ export interface MessageComposerModalProps {
 const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 
+const FORMSUBMIT_TARGET =
+  process.env.NEXT_PUBLIC_FORMSUBMIT_TARGET?.trim() || "mrn.mindoro@gmail.com";
+
 function MessageComposerContent({
   initialMessage = "",
   notice = null,
@@ -179,6 +182,64 @@ function MessageComposerContent({
       }
 
       if (apiResult.code === "NOT_CONFIGURED") {
+        // Built-in zero-config fallback: FormSubmit AJAX delivers directly to Marian's inbox
+        // without exposing her email address anywhere in the visible UI.
+        const formSubmitResponse = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_TARGET)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name: sanitized.senderName,
+              email: sanitized.senderEmail,
+              _replyto: sanitized.senderEmail,
+              _subject: `Portfolio Inquiry from ${sanitized.senderName}`,
+              _template: "table",
+              _captcha: "false",
+              _honey: "",
+              message: sanitized.message,
+            }),
+          }
+        );
+
+        const formSubmitResult = (await formSubmitResponse
+          .json()
+          .catch(() => ({}))) as {
+          success?: boolean | string;
+          message?: string;
+        };
+
+        const isDelivered =
+          formSubmitResponse.ok &&
+          (formSubmitResult.success === true ||
+            formSubmitResult.success === "true");
+
+        if (isDelivered) {
+          setSent(true);
+          setSenderName("");
+          setSenderEmail("");
+          setMessage("");
+          setStatusFeedback({
+            tone: "success",
+            text: `Message delivered to Marian's inbox. She can reply directly to ${sanitized.senderEmail}.`,
+          });
+          return;
+        }
+
+        if (
+          typeof formSubmitResult.message === "string" &&
+          /activat/i.test(formSubmitResult.message)
+        ) {
+          setStatusFeedback({
+            tone: "error",
+            text: "One-time activation link sent to the portfolio inbox. Click 'Activate Form' in that email once, then submit again.",
+          });
+          return;
+        }
+
         if (PROFILE.email) {
           window.location.href = buildMailtoHref(PROFILE.email, sanitized);
           setStatusFeedback({
@@ -190,7 +251,7 @@ function MessageComposerContent({
 
         setStatusFeedback({
           tone: "error",
-          text: "Direct email delivery is not connected yet on this preview. Use Copy Formatted below or send a note on LinkedIn.",
+          text: "Could not deliver your message right now. Please try again or use Copy Formatted below.",
           showLinkedIn: Boolean(PROFILE.linkedinUrl),
         });
         return;

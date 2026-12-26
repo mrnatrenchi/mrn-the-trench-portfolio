@@ -43,12 +43,13 @@ export async function POST(request: Request) {
   const { senderName, senderEmail, message } = validation.sanitized;
 
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  const contactToEmail = process.env.CONTACT_TO_EMAIL?.trim();
+  const contactToEmail =
+    process.env.CONTACT_TO_EMAIL?.trim() || "mrn.mindoro@gmail.com";
   const contactFromEmail =
     process.env.CONTACT_FROM_EMAIL?.trim() ||
     "mrn the trench Portfolio <onboarding@resend.dev>";
 
-  if (!resendApiKey || !contactToEmail) {
+  if (!resendApiKey) {
     return NextResponse.json(
       {
         ok: false,

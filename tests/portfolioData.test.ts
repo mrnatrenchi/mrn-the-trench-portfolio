@@ -187,6 +187,7 @@ describe("portfolio data integrity", () => {
     expect(PROFILE.linkedinUrl).toBe(
       "https://www.linkedin.com/in/marian-mindoro-365aa344b"
     );
+    expect(PROFILE.resumeUrl).toBe("/resume/Marian-Mindoro-Resume.pdf");
     expect(CONTACT_CONTENT.motto).toBe(
       "Curiosity leads to discovery. Engineering turns discovery into possibility."
     );

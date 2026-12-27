@@ -186,7 +186,7 @@ export const PROFILE: ProfileConfig = {
   email: null,
   portraitImage: "/images/portrait.jpg",
   idBackImage: "/images/id-back-clover.jpg",
-  resumeUrl: null,
+  resumeUrl: "/resume/Marian-Mindoro-Resume.pdf",
 };
 
 export const NAV_LINKS: readonly NavLinkItem[] = [

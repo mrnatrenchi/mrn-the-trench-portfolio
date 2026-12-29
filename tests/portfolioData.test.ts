@@ -172,6 +172,16 @@ describe("portfolio data integrity", () => {
     expect(circuit?.certificateImage).toBe(
       "/images/certs/cursor-circuit-pitching.jpg"
     );
+    const dictCert = CREDENTIALS.find((c) => c.id === "dict-va-smm");
+    expect(dictCert?.track).toBe("outside-cpe");
+    expect(dictCert?.credentialId).toBe("DICTR4A-SPARK-CC-2026-0528");
+    expect(dictCert?.certificateImage).toBe(
+      "/images/certs/dict-spark-va-smm.png"
+    );
+    expect(dictCert?.certificatePdf).toBe(
+      "/images/certs/dict-spark-va-smm.pdf"
+    );
+    expect(dictCert?.verifyUrl).toBe("https://tinyurl.com/25co38u9");
     expect(CREDENTIALS.some((c) => c.accent === "crimson")).toBe(true);
   });
 

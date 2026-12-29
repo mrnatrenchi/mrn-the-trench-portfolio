@@ -70,22 +70,15 @@ export function PortfolioExperience() {
   );
 
   const handleResumeClick = useCallback(() => {
-    if (PROFILE.resumeUrl) {
-      const link = document.createElement("a");
-      link.href = PROFILE.resumeUrl;
-      link.download = "Marian-Mindoro-Resume.pdf";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return;
-    }
-
-    openMessageComposer(
-      "Hi Marian, I would like to request the latest copy of your résumé.",
-      "Marian's résumé PDF is currently shared upon direct request. Use the composer below to prepare a quick request."
-    );
-  }, [openMessageComposer]);
+    const resumeHref = PROFILE.resumeUrl ?? "/resume/Marian-Mindoro-Resume.pdf";
+    const link = document.createElement("a");
+    link.href = resumeHref;
+    link.download = "Marian-Mindoro-Resume.pdf";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }, []);
 
   const backgroundInert =
     introActive ||
@@ -137,7 +130,6 @@ export function PortfolioExperience() {
               revealProgress={introActive ? revealProgress : 1}
               sphereVisible={!introActive || revealProgress > 0.72}
               handoffTimeSec={handoffTimeSec}
-              onResumeClick={handleResumeClick}
             />
 
             <AboutSection />
@@ -154,7 +146,6 @@ export function PortfolioExperience() {
             <ExperienceSection />
 
             <ContactFooterSection
-              onResumeClick={handleResumeClick}
               onOpenMessageComposer={(preset) =>
                 openMessageComposer(preset ?? "")
               }

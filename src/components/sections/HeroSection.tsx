@@ -3,7 +3,7 @@
 import { useRef, type RefObject } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Download, Star } from "lucide-react";
-import { HERO_CONTENT } from "@/data/portfolio";
+import { HERO_CONTENT, PROFILE } from "@/data/portfolio";
 import { ArmillarySphereCanvas } from "@/components/canvas/ArmillarySphereCanvas";
 import { TechLogo } from "@/components/icons/TechLogos";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -13,7 +13,6 @@ export interface HeroSectionProps {
   revealProgress: number;
   sphereVisible: boolean;
   handoffTimeSec: number;
-  onResumeClick: () => void;
 }
 
 const HERO_FOCUS_STARS = [
@@ -38,7 +37,6 @@ export function HeroSection({
   revealProgress,
   sphereVisible,
   handoffTimeSec,
-  onResumeClick,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
@@ -175,9 +173,9 @@ export function HeroSection({
               </span>
             </a>
 
-            <button
-              type="button"
-              onClick={onResumeClick}
+            <a
+              href={PROFILE.resumeUrl ?? "/resume/Marian-Mindoro-Resume.pdf"}
+              download="Marian-Mindoro-Resume.pdf"
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--hairline-hover)] bg-[var(--surface-card)]/75 px-4 py-1.5 font-sans text-[12px] font-medium tracking-[-0.01em] text-[var(--text-primary)] backdrop-blur-sm transition-colors hover:border-[var(--text-secondary)]/50 hover:bg-[var(--surface-card)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-violet)]"
             >
               <Download
@@ -185,7 +183,7 @@ export function HeroSection({
                 aria-hidden="true"
               />
               <span>Download Résumé</span>
-            </button>
+            </a>
 
             <div className="hidden text-left sm:block sm:pl-0.5">
               <p className="font-display text-[11px] font-semibold leading-tight tracking-[-0.01em] text-[var(--text-primary)]">

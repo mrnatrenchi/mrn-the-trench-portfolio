@@ -23,13 +23,11 @@ import { usePhilippineTime } from "@/hooks/usePhilippineTime";
 import { getContactCardDisplay } from "@/lib/contactHelpers";
 
 export interface ContactFooterSectionProps {
-  onResumeClick: () => void;
   onOpenMessageComposer: (presetMessage?: string) => void;
   onReplayIntro: () => void;
 }
 
 export function ContactFooterSection({
-  onResumeClick,
   onOpenMessageComposer,
   onReplayIntro,
 }: ContactFooterSectionProps) {
@@ -315,14 +313,14 @@ export function ContactFooterSection({
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   Curriculum Vitae · PDF
                 </span>
-                <button
-                  type="button"
-                  onClick={onResumeClick}
+                <a
+                  href={PROFILE.resumeUrl ?? "/resume/Marian-Mindoro-Resume.pdf"}
+                  download="Marian-Mindoro-Resume.pdf"
                   className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cyan)]"
                 >
                   <span>Download Résumé</span>
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

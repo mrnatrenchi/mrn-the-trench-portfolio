@@ -93,13 +93,15 @@ function CertificateInlineSheet({ item }: { item: CredentialItem }) {
 
   if (item.certificateImage) {
     return (
-      /* eslint-disable-next-line @next/next/no-img-element */
-      <img
-        src={item.certificateImage}
-        alt={`${item.title} — ${item.issuer}`}
-        draggable={false}
-        className="relative z-10 block h-auto w-full rounded-[8px] border border-black/14 shadow-[0_12px_26px_-6px_rgba(0,0,0,0.46),0_2px_6px_rgba(0,0,0,0.2)] ring-1 ring-white/55 dark:border-white/16 dark:ring-white/12"
-      />
+      <div className="relative z-10 flex h-[182px] w-full items-center justify-center sm:h-[196px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={item.certificateImage}
+          alt={`${item.title} — ${item.issuer}`}
+          draggable={false}
+          className="block max-h-full max-w-full rounded-[8px] border border-black/14 object-contain shadow-[0_12px_26px_-6px_rgba(0,0,0,0.46),0_2px_6px_rgba(0,0,0,0.2)] ring-1 ring-white/55 dark:border-white/16 dark:ring-white/12"
+        />
+      </div>
     );
   }
 
